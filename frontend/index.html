@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NimbusLab — ABES Mini IaaS Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>NimbusLab</h1>
+      <span class="badge">IaaS Console • 4 Hosts • Best-Fit/First-Fit</span>
+    </div>
+    <div id="auth-bar" class="auth-bar">
+      <input id="api-url" type="text" value="http://localhost:8000" placeholder="Backend URL" />
+      <input id="username" type="text" value="admin" placeholder="Username" />
+      <input id="password" type="password" value="admin123" placeholder="Password" />
+      <button onclick="login()">Sign In</button>
+      <span id="session-info" class="muted"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="row-between">
+        <h2>Host Dashboard</h2>
+        <div class="actions">
+          <select id="policy-select" onchange="changePolicy()">
+            <option value="Best-Fit">Best-Fit</option>
+            <option value="First-Fit">First-Fit</option>
+          </select>
+          <button onclick="consolidate()">Consolidate Hosts</button>
+          <button onclick="refreshAll()">Refresh</button>
+        </div>
+      </div>
+      <div id="hosts-grid" class="grid-4"></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Create VM</h2>
+        <form onsubmit="createVM(event)" class="form-grid">
+          <input id="vm-name" placeholder="VM Name (e.g. cse1-lab-01)" required />
+          <input id="vm-tenant" placeholder="Tenant (admin only, optional)" />
+          <input id="vm-vcpu" type="number" min="1" max="24" value="2" required />
+          <input id="vm-ram" type="number" min="1" max="32" value="4" required />
+          <select id="vm-os"></select>
+          <button type="submit">Provision VM</button>
+        </form>
+        <div id="ai-box" class="ai-box">
+          <input id="ai-prompt" placeholder='AI Sizing: "a Linux machine for a Python lab of 40 students"' />
+          <button type="button" onclick="askAI()">Suggest Size</button>
+        </div>
+        <div id="msg-box" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Metering & Billing (₹3/vCPU-hr, ₹0.50/GB-hr)</h2>
+        <div id="billing-summary"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Virtual Machines</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Tenant</th><th>Host</th><th>vCPU/RAM</th><th>OS</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="vms-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Auto-Scaling Groups</h2>
+        <form onsubmit="createASG(event)" class="form-inline">
+          <input id="asg-name" placeholder="ASG Name" required />
+          <input id="asg-cpu" type="number" value="75" min="10" max="99" />
+          <input id="asg-max" type="number" value="4" min="1" max="8" />
+          <button type="submit">Create ASG</button>
+        </form>
+        <div id="asg-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Host Utilisation Heatmap</h2>
+        <div id="heatmap-grid" class="heatmap"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Event Log (Audit & Billing Source)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Type</th><th>VM</th><th>Tenant</th><th>vCPU/RAM</th><th>Detail</th></tr>
+          </thead>
+          <tbody id="events-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

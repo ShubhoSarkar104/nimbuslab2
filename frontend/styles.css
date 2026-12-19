@@ -1,0 +1,25 @@
+* { box-sizing: border-box; font-family: Inter, system-ui, sans-serif; }
+body { margin: 0; background: #0b1020; color: #e6edf3; }
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px; background: #121a31; border-bottom: 1px solid #263252; }
+.topbar h1 { margin: 0; font-size: 1.3rem; }
+.badge { font-size: 0.78rem; color: #7dd3fc; }
+.auth-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.container { max-width: 1280px; margin: 20px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+.card { background: #121a31; border: 1px solid #263252; border-radius: 12px; padding: 16px; }
+.row-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.actions, .form-inline, .ai-box { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.host-card { background: #0b1020; border: 1px solid #2b3a63; border-radius: 10px; padding: 12px; }
+.host-card.off { opacity: 0.6; border-style: dashed; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+input, select, button { padding: 8px 10px; border-radius: 8px; border: 1px solid #334575; background: #0b1020; color: #e6edf3; }
+button { background: #2563eb; border-color: #3b82f6; cursor: pointer; font-weight: 600; }
+button:hover { background: #1d4ed8; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { padding: 8px; border-bottom: 1px solid #223052; text-align: left; }
+.msg { margin-top: 8px; font-size: 0.9rem; color: #fde68a; }
+.muted { color: #94a3b8; font-size: 0.85rem; }
+.heatmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px; margin-top: 10px; }
+.heat-cell { padding: 8px 6px; border-radius: 6px; font-size: 0.75rem; text-align: center; background: #1e3a5f; }

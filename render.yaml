@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nimbuslab-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ROLL_NO
+        value: "2400320100001"
+      - key: GIT_COMMIT
+        value: "main"
+      - key: JWT_SECRET
+        generateValue: true
